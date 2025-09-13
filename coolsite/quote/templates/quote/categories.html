@@ -1,0 +1,25 @@
+{% extends 'quote/base.html' %}
+
+{% block content %}
+{% for post in posts %}
+<ul class="list-articles">
+    <li>
+
+
+    {% if post.photo %}
+    <p><img class="img-article-left thumb" src="{{post.photo.url}}"></p>
+    {% endif %}
+
+    <h1>{{post.title}}</h1>
+
+	{% autoescape on %}
+	{{post.content|linebreaks|truncatewords:50}}
+	{% endautoescape %}
+        <div class="clear"></div>
+			<p class="link-read-post"><a href="{% url 'edit' post.slug %}">Редактировать</a></p>
+        <p><small>Понравилось: {{post.likes}}</small></p>
+
+    </li>
+</ul>
+{% endfor %}
+{% endblock %}

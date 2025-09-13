@@ -1,0 +1,27 @@
+{% extends 'quote/base.html' %}
+
+{% block content %}
+{% if post.id %}
+<ul class="list-articles">
+    <li><div class="article-panel">
+        <p class="first">Категория: {{post.cat}}</p>
+        <p class="last">Просмотры: {{views}}</p>
+    </div>
+
+    {% if post.photo %}
+    <p><img class="img-article-left thumb" src="{{post.photo.url}}"></p>
+    {% endif %}
+
+    <h1>{{post.title}}</h1>
+
+	{% autoescape on %}
+	{{post.content|linebreaks|truncatewords:50}}
+	{% endautoescape %}
+
+			<p class="link-read-post"><a href="{% url 'edit' post.slug %}">Редактировать</a></p>
+        <a href="{% url 'like' post.slug %}"><button>Нравится {{post.likes}}</button></a>
+        <a href="{% url 'dislike' post.slug%}"><button>Не нравится {{post.dislikes}}</button></a>
+    </li>
+</ul>
+{% endif %}
+{% endblock %}
